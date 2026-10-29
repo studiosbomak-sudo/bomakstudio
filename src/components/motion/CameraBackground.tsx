@@ -279,7 +279,7 @@ export function CameraBackground() {
       className="camera-bg pointer-events-none fixed inset-0 z-0 overflow-hidden"
       aria-hidden
     >
-      <div className="absolute inset-0 opacity-90 md:opacity-100">
+      <div className="absolute inset-0 opacity-30">
         <Canvas
           dpr={[1, 1.5]}
           gl={{

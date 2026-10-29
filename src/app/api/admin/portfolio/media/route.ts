@@ -75,7 +75,7 @@ export async function PATCH(request: Request) {
     );
   }
 
-  const updates = orderedIds.map((id, index) =>
+  const updates = orderedIds.map((id: string, index: number) =>
     auth.supabase
       .from("media_assets")
       .update({ sort_order: index })

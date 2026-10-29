@@ -128,9 +128,7 @@ function SparkField({ shatter }: { shatter: RefObject<number> }) {
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
-          count={pos.length / 3}
-          array={pos}
-          itemSize={3}
+          args={[pos, 3]}
         />
       </bufferGeometry>
       <pointsMaterial

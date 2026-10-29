@@ -1,0 +1,7 @@
+import { AdminUsersPanel } from "@/components/admin/AdminUsersPanel";
+
+export const metadata = { title: "Users — Admin" };
+
+export default function AdminUsersPage() {
+  return <AdminUsersPanel />;
+}

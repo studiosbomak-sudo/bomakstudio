@@ -1,0 +1,8 @@
+[project]
+id = "bomak-studios"
+
+[api]
+enabled = true
+
+[db]
+major_version = 15

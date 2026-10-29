@@ -185,19 +185,19 @@ export function AdminShell({
   }, [pathname]);
 
   return (
-    <div className="admin-shell studio-shell relative min-h-screen overflow-hidden bg-transparent text-foreground">
+    <div className="admin-shell studio-shell relative min-h-svh bg-transparent text-foreground">
       <div className="pointer-events-none fixed inset-0 -z-10 admin-shell-glow" aria-hidden />
       <div
-        className="studio-orb pointer-events-none absolute -left-20 top-16 -z-10 size-64 rounded-full bg-primary/10 blur-3xl"
+        className="studio-orb pointer-events-none fixed -left-20 top-16 -z-10 size-64 rounded-full bg-primary/10 blur-3xl"
         aria-hidden
       />
       <div
-        className="studio-orb studio-orb-delay pointer-events-none absolute right-0 top-32 -z-10 size-80 rounded-full bg-primary/10 blur-3xl"
+        className="studio-orb studio-orb-delay pointer-events-none fixed right-0 top-32 -z-10 size-80 rounded-full bg-primary/10 blur-3xl"
         aria-hidden
       />
 
-      <div className="mx-auto flex min-h-screen max-w-[1480px] gap-4 p-3 sm:p-4 lg:gap-5 lg:p-5">
-        <aside className="studio-sidebar sticky top-5 hidden h-[calc(100svh-2.5rem)] w-[300px] shrink-0 flex-col overflow-hidden rounded-[28px] lg:flex">
+      <div className="mx-auto flex min-h-svh max-w-[1480px] items-start gap-4 p-3 sm:p-4 lg:gap-5 lg:p-5">
+        <aside className="studio-sidebar sticky top-3 hidden h-[calc(100svh-1.5rem)] w-[300px] shrink-0 flex-col self-start overflow-hidden rounded-[28px] sm:top-4 lg:top-5 lg:flex lg:h-[calc(100svh-2.5rem)]">
           <div className="flex items-center gap-3 px-5 pb-2 pt-5">
             <BrandLogo href="/admin" markOnly />
             <div className="min-w-0 leading-tight">
@@ -258,7 +258,7 @@ export function AdminShell({
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="studio-sidebar mb-4 flex h-16 items-center justify-between gap-3 rounded-[24px] px-3 sm:px-4">
+          <header className="studio-sidebar sticky top-3 z-20 mb-4 flex h-16 shrink-0 items-center justify-between gap-3 rounded-[24px] px-3 sm:top-4 sm:px-4 lg:top-5">
             <div className="flex min-w-0 items-center gap-2">
               <Button
                 type="button"

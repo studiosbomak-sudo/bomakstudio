@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Syne, DM_Sans } from "next/font/google";
 import { cookies } from "next/headers";
 import { CameraBackgroundMount } from "@/components/motion/CameraBackgroundMount";
+import { NavigationPreloader } from "@/components/motion/NavigationPreloader";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import {
@@ -10,6 +11,7 @@ import {
   type ThemePreference,
 } from "@/components/theme/theme-script";
 import { Toaster } from "@/components/ui/sonner";
+import { getSiteSettings } from "@/lib/content";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +48,12 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const cookieStore = await cookies();
+  const cookieStorePromise = cookies();
+  const settingsPromise = getSiteSettings();
+  const [cookieStore, settings] = await Promise.all([
+    cookieStorePromise,
+    settingsPromise,
+  ]);
   const preferenceRaw = cookieStore.get(THEME_COOKIE_KEY)?.value;
   const resolvedRaw = cookieStore.get(THEME_RESOLVED_COOKIE_KEY)?.value;
   const preference: ThemePreference =
@@ -78,6 +85,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           />
           <CameraBackgroundMount />
           <div className="noise-overlay" aria-hidden />
+          <NavigationPreloader studioName={settings.studio_name} />
           <div className="relative z-10">
             <SmoothScroll>{children}</SmoothScroll>
           </div>

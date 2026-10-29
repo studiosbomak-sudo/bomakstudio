@@ -290,6 +290,17 @@ body {
   transform-style: preserve-3d;
 }
 
+@media (max-width: 767px) {
+  .hero-float-stage {
+    perspective: 900px;
+    perspective-origin: 50% 45%;
+  }
+
+  .hero-float-card {
+    border-radius: 1.35rem;
+  }
+}
+
 .hero-float-cluster,
 .hero-float-ghosts {
   transform-style: preserve-3d;

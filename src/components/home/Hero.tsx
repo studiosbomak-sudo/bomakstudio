@@ -91,28 +91,28 @@ export function Hero({ tagline, images = [] }: HeroProps) {
     <section ref={ref} className="hero-shell relative min-h-[100svh] overflow-hidden">
       <div className="hero-shell-fade pointer-events-none absolute inset-x-0 bottom-0 h-32" />
 
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end gap-6 px-5 pt-28 pb-10 md:justify-center md:gap-8 md:px-8 md:pb-16">
-        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-6">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-start gap-5 px-5 pt-24 pb-8 md:justify-center md:gap-8 md:px-8 md:pt-28 md:pb-16">
+        <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-8 lg:gap-6">
           <div className="relative z-20 order-2 md:order-1">
             <p className="hero-sub text-ink-muted text-xs tracking-[0.28em] uppercase">
               Photography studio
             </p>
-            <div className="relative mt-4 [perspective:900px]">
+            <div className="relative mt-3 [perspective:900px] md:mt-4">
               <div className="overflow-hidden">
-                <h1 className="font-display text-[clamp(3.4rem,11vw,7.8rem)] leading-[0.88] tracking-tight text-foreground dark:text-white">
+                <h1 className="font-display text-[clamp(2.85rem,12vw,7.8rem)] leading-[0.9] tracking-tight text-foreground dark:text-white md:text-[clamp(3.4rem,11vw,7.8rem)] md:leading-[0.88]">
                   <span className="hero-line inline-block">Bomak</span>
                 </h1>
               </div>
               <div className="overflow-hidden">
-                <h1 className="font-display text-[clamp(3.4rem,11vw,7.8rem)] leading-[0.88] tracking-tight text-primary">
+                <h1 className="font-display text-[clamp(2.85rem,12vw,7.8rem)] leading-[0.9] tracking-tight text-primary md:text-[clamp(3.4rem,11vw,7.8rem)] md:leading-[0.88]">
                   <span className="hero-line inline-block">Studios</span>
                 </h1>
               </div>
             </div>
-            <p className="hero-sub text-ink-soft mt-6 max-w-md text-base md:text-lg">
+            <p className="hero-sub text-ink-soft mt-4 max-w-md text-base md:mt-6 md:text-lg">
               {tagline}
             </p>
-            <div className="hero-cta mt-8 flex flex-wrap gap-3">
+            <div className="hero-cta mt-6 flex flex-wrap gap-3 md:mt-8">
               <Button
                 nativeButton={false}
                 render={<Link href="/portfolio" />}
@@ -133,7 +133,7 @@ export function Hero({ tagline, images = [] }: HeroProps) {
             </div>
           </div>
 
-          <div className="relative z-30 order-1 w-full md:order-2 md:-mr-4 lg:mr-0">
+          <div className="relative z-10 order-1 w-full isolate md:order-2 md:z-30 md:-mr-4 lg:mr-0">
             <HeroFloatCards images={images} />
           </div>
         </div>

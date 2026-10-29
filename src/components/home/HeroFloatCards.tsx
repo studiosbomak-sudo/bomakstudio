@@ -183,13 +183,14 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
     if (!stage || !cluster || !ghostLayer || pool.length === 0) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const cards = gsap.utils.toArray<HTMLElement>("[data-float-card]", cluster);
     const ghosts = gsap.utils.toArray<HTMLElement>("[data-float-ghost]", ghostLayer);
     const chips = gsap.utils.toArray<HTMLElement>("[data-float-chip]", cluster);
     const floatTweens: gsap.core.Tween[] = [];
 
-    const baseRotateZ = [7, -5, -2.5];
-    const baseZ = [40, 90, 130];
+    const baseRotateZ = isMobile ? [3, -2.5, -1.5] : [7, -5, -2.5];
+    const baseZ = isMobile ? [12, 24, 36] : [40, 90, 130];
 
     gsap.set(cluster, { transformPerspective: 1200, transformStyle: "preserve-3d" });
     gsap.set(ghostLayer, { transformPerspective: 1200, transformStyle: "preserve-3d" });
@@ -337,11 +338,17 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
     };
 
     if (!reduced) {
-      const orbits = [
-        { y: -18, z: 58, rotateY: 7, rotateZ: 9, rotateX: -3, duration: 3.4 },
-        { y: 14, z: 78, rotateY: -9, rotateZ: -8, rotateX: 4, duration: 4.1 },
-        { y: -12, z: 152, rotateY: 6, rotateZ: 0.5, rotateX: -2.5, duration: 3.7 },
-      ];
+      const orbits = isMobile
+        ? [
+            { y: -6, z: 18, rotateY: 2, rotateZ: 4, rotateX: -1, duration: 3.8 },
+            { y: 5, z: 28, rotateY: -3, rotateZ: -3.5, rotateX: 1.5, duration: 4.3 },
+            { y: -4, z: 40, rotateY: 2, rotateZ: 0.5, rotateX: -1, duration: 4 },
+          ]
+        : [
+            { y: -18, z: 58, rotateY: 7, rotateZ: 9, rotateX: -3, duration: 3.4 },
+            { y: 14, z: 78, rotateY: -9, rotateZ: -8, rotateX: 4, duration: 4.1 },
+            { y: -12, z: 152, rotateY: 6, rotateZ: 0.5, rotateX: -2.5, duration: 3.7 },
+          ];
 
       cards.forEach((card, i) => {
         const orbit = orbits[i] ?? orbits[0];
@@ -374,26 +381,28 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
         );
       });
 
-      ghosts.forEach((ghost, i) => {
-        floatTweens.push(
-          gsap.to(ghost, {
-            y: i % 2 === 0 ? 22 : -18,
-            z: i % 2 === 0 ? -40 : -20,
-            rotateY: i % 2 === 0 ? 8 : -6,
-            duration: 5 + i * 0.6,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-            delay: 1.6,
-          }),
-        );
-      });
+      if (!isMobile) {
+        ghosts.forEach((ghost, i) => {
+          floatTweens.push(
+            gsap.to(ghost, {
+              y: i % 2 === 0 ? 22 : -18,
+              z: i % 2 === 0 ? -40 : -20,
+              rotateY: i % 2 === 0 ? 8 : -6,
+              duration: 5 + i * 0.6,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
+              delay: 1.6,
+            }),
+          );
+        });
+      }
 
       if (glow) {
         floatTweens.push(
           gsap.to(glow, {
-            scale: 1.12,
-            opacity: 0.85,
+            scale: isMobile ? 1.05 : 1.12,
+            opacity: isMobile ? 0.7 : 0.85,
             duration: 2.8,
             ease: "sine.inOut",
             yoyo: true,
@@ -403,8 +412,10 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
         );
       }
 
-      stage.addEventListener("pointermove", onMove);
-      stage.addEventListener("pointerleave", onLeave);
+      if (!isMobile) {
+        stage.addEventListener("pointermove", onMove);
+        stage.addEventListener("pointerleave", onLeave);
+      }
     }
 
     return () => {
@@ -438,7 +449,7 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
   return (
     <div
       ref={stageRef}
-      className="hero-float-stage relative mx-auto h-[min(68vw,440px)] w-full max-w-[560px] md:h-[520px] md:max-w-none lg:h-[580px]"
+      className="hero-float-stage relative mx-auto h-[min(56vw,300px)] w-full max-w-[420px] overflow-hidden md:h-[520px] md:max-w-none md:overflow-visible lg:h-[580px]"
       onPointerEnter={() => {
         pausedRef.current = true;
       }}
@@ -456,7 +467,10 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
     >
       <div ref={glowRef} className="hero-float-glow" aria-hidden />
 
-      <div ref={ghostsRef} className="hero-float-ghosts pointer-events-none absolute inset-0">
+      <div
+        ref={ghostsRef}
+        className="hero-float-ghosts pointer-events-none absolute inset-0 hidden md:block"
+      >
         <div
           data-float-ghost
           className="absolute top-[8%] left-[-8%] size-[42%] overflow-hidden rounded-[2rem] opacity-0 blur-2xl md:rounded-[2.5rem]"
@@ -486,19 +500,19 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
       <div ref={clusterRef} className="hero-float-cluster absolute inset-0">
         <article
           data-float-card
-          className="hero-float-card top-[2%] right-[8%] z-20 aspect-square w-[42%] max-w-[220px] origin-center"
+          className="hero-float-card top-[4%] right-[6%] z-20 aspect-square w-[38%] max-w-[160px] origin-center md:top-[2%] md:right-[8%] md:w-[42%] md:max-w-[220px]"
         >
           {topSrc ? (
             <CinematicCardMedia
               src={topSrc}
               alt="Featured Bomak Studios photograph"
               priority
-              sizes="220px"
+              sizes="(max-width: 767px) 160px, 220px"
             />
           ) : null}
           <span
             data-float-chip
-            className="absolute top-3 right-3 z-10 flex size-8 items-center justify-center rounded-full bg-white text-[#121820] shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
+            className="absolute top-2 right-2 z-10 hidden size-8 items-center justify-center rounded-full bg-white text-[#121820] shadow-[0_8px_24px_rgba(0,0,0,0.35)] md:top-3 md:right-3 md:flex"
           >
             <DotsThreeIcon className="size-4" weight="bold" />
           </span>
@@ -506,20 +520,20 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
 
         <article
           data-float-card
-          className="hero-float-card top-[14%] left-[4%] z-30 aspect-[4/5] w-[58%] max-w-[300px] origin-center"
+          className="hero-float-card top-[12%] left-[6%] z-30 aspect-[4/5] w-[52%] max-w-[200px] origin-center md:top-[14%] md:left-[4%] md:w-[58%] md:max-w-[300px]"
         >
           {mainSrc ? (
             <CinematicCardMedia
               src={mainSrc}
               alt="Featured Bomak Studios portrait"
               priority
-              sizes="300px"
+              sizes="(max-width: 767px) 200px, 300px"
             />
           ) : null}
           <Link
             data-float-chip
             href="/services"
-            className="absolute bottom-4 left-1/2 z-10 flex h-11 w-[72%] -translate-x-1/2 items-center justify-center rounded-full bg-gradient-to-b from-[#33bcff] via-primary to-[#0086c7] text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_28px_rgba(0,167,242,0.45)]"
+            className="absolute bottom-3 left-1/2 z-10 flex h-9 w-[78%] -translate-x-1/2 items-center justify-center rounded-full bg-gradient-to-b from-[#33bcff] via-primary to-[#0086c7] text-xs font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_28px_rgba(0,167,242,0.45)] md:bottom-4 md:h-11 md:w-[72%] md:text-sm"
           >
             Book a session
           </Link>
@@ -527,33 +541,33 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
 
         <article
           data-float-card
-          className="hero-float-card right-[2%] bottom-[4%] z-40 aspect-[4/5] w-[48%] max-w-[240px] origin-center"
+          className="hero-float-card right-[4%] bottom-[6%] z-40 aspect-[4/5] w-[42%] max-w-[170px] origin-center md:right-[2%] md:bottom-[4%] md:w-[48%] md:max-w-[240px]"
         >
           {bottomSrc ? (
             <CinematicCardMedia
               src={bottomSrc}
               alt="Featured Bomak Studios portrait"
               priority
-              sizes="240px"
+              sizes="(max-width: 767px) 170px, 240px"
             />
           ) : null}
         </article>
 
         <div
           data-float-chip
-          className="absolute top-[58%] right-[42%] z-50 max-w-[190px] -translate-y-1/2 rounded-full border border-border bg-white/85 px-4 py-2 text-center text-xs tracking-wide text-foreground shadow-[0_12px_40px_rgba(0,120,180,0.12)] backdrop-blur-xl md:right-[38%] dark:border-white/15 dark:bg-black/45 dark:text-white dark:shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
+          className="absolute top-[58%] right-[42%] z-50 hidden max-w-[190px] -translate-y-1/2 rounded-full border border-border bg-white/85 px-4 py-2 text-center text-xs tracking-wide text-foreground shadow-[0_12px_40px_rgba(0,120,180,0.12)] backdrop-blur-xl md:right-[38%] md:block dark:border-white/15 dark:bg-black/45 dark:text-white dark:shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
         >
           Your moment, today
         </div>
 
         <div
           data-float-chip
-          className="absolute right-[6%] bottom-[38%] z-50 flex items-center gap-3 md:bottom-[42%]"
+          className="absolute right-[4%] bottom-[8%] z-50 flex items-center gap-2 md:right-[6%] md:bottom-[42%] md:gap-3"
         >
           <button
             type="button"
             aria-label="Previous featured photos"
-            className="flex size-9 items-center justify-center rounded-full border border-border bg-white/80 text-foreground backdrop-blur-md transition hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white"
+            className="flex size-8 items-center justify-center rounded-full border border-border bg-white/80 text-foreground backdrop-blur-md transition hover:bg-white md:size-9 dark:border-white/20 dark:bg-white/5 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white"
             onClick={() => step(-1)}
           >
             <CaretLeftIcon className="size-4" weight="bold" />
@@ -561,7 +575,7 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
           <button
             type="button"
             aria-label="Next featured photos"
-            className="flex size-9 items-center justify-center rounded-full border border-border bg-white/80 text-foreground backdrop-blur-md transition hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white"
+            className="flex size-8 items-center justify-center rounded-full border border-border bg-white/80 text-foreground backdrop-blur-md transition hover:bg-white md:size-9 dark:border-white/20 dark:bg-white/5 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white"
             onClick={() => step(1)}
           >
             <CaretRightIcon className="size-4" weight="bold" />

@@ -25,19 +25,20 @@ export function PortraitStrip({ images }: PortraitStripProps) {
     if (!stage || !track || pool.length === 0) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const cards = gsap.utils.toArray<HTMLElement>("[data-strip-card]", track);
     const tweens: gsap.core.Tween[] = [];
     const triggers: ScrollTrigger[] = [];
 
     const introFrom = {
       opacity: 0,
-      y: 80,
-      rotateX: 18,
-      scale: 0.92,
+      y: isMobile ? 36 : 80,
+      rotateX: isMobile ? 8 : 18,
+      scale: isMobile ? 0.96 : 0.92,
       transformOrigin: "50% 100%",
     };
 
-    gsap.set(stage, { transformPerspective: 1400 });
+    gsap.set(stage, { transformPerspective: isMobile ? 900 : 1400 });
     gsap.set(cards, introFrom);
 
     const intro = gsap.timeline({ paused: true });
@@ -64,8 +65,8 @@ export function PortraitStrip({ images }: PortraitStripProps) {
       cards.forEach((card, i) => {
         tweens.push(
           gsap.to(card, {
-            y: i % 2 === 0 ? -12 : 10,
-            rotateY: i % 2 === 0 ? 5 : -5,
+            y: isMobile ? (i % 2 === 0 ? -4 : 4) : i % 2 === 0 ? -12 : 10,
+            rotateY: isMobile ? 0 : i % 2 === 0 ? 5 : -5,
             duration: 3.2 + (i % 5) * 0.4,
             ease: "sine.inOut",
             yoyo: true,
@@ -76,22 +77,24 @@ export function PortraitStrip({ images }: PortraitStripProps) {
         );
       });
 
-      triggers.push(
-        ScrollTrigger.create({
-          trigger: stage,
-          start: "top 75%",
-          end: "bottom top",
-          onUpdate: (self) => {
-            gsap.to(stage, {
-              rotateX: self.progress * -6,
-              y: self.progress * -28,
-              scale: 1 + self.progress * 0.04,
-              duration: 0.3,
-              overwrite: "auto",
-            });
-          },
-        }),
-      );
+      if (!isMobile) {
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: stage,
+            start: "top 75%",
+            end: "bottom top",
+            onUpdate: (self) => {
+              gsap.to(stage, {
+                rotateX: self.progress * -6,
+                y: self.progress * -28,
+                scale: 1 + self.progress * 0.04,
+                duration: 0.3,
+                overwrite: "auto",
+              });
+            },
+          }),
+        );
+      }
     }
 
     const floatTweens = tweens.slice(reduced ? 0 : 1);
@@ -139,22 +142,22 @@ export function PortraitStrip({ images }: PortraitStripProps) {
   return (
     <div
       ref={stageRef}
-      className="portrait-strip relative mt-10 w-[100vw] max-w-[100vw] overflow-hidden md:mt-14 left-1/2 -translate-x-1/2"
+      className="portrait-strip relative mt-6 w-[100vw] max-w-[100vw] overflow-hidden py-1 left-1/2 -translate-x-1/2 md:mt-14 md:py-0"
       aria-label="Featured photography strip"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[var(--hero-fade)] to-transparent md:w-24" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[var(--hero-fade)] to-transparent md:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[var(--hero-fade)] to-transparent md:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[var(--hero-fade)] to-transparent md:w-24" />
 
       <div
         ref={trackRef}
-        className="flex w-max items-end gap-3 px-4 will-change-transform md:gap-4 md:px-8 [transform-style:preserve-3d]"
+        className="flex w-max items-end gap-2.5 px-4 will-change-transform md:gap-4 md:px-8 [transform-style:preserve-3d]"
       >
         {loop.map((src, index) => (
           <Link
             key={`${src}-${index}`}
             href="/portfolio"
             data-strip-card
-            className="portrait-strip-card relative block aspect-[3/4] w-[40vw] max-w-[210px] shrink-0 overflow-hidden rounded-[1.35rem] bg-muted shadow-[0_18px_40px_rgba(0,120,180,0.12)] transition-[box-shadow] duration-500 hover:shadow-[0_24px_50px_rgba(0,167,242,0.22)] md:w-[170px] md:rounded-[1.6rem] lg:w-[190px]"
+            className="portrait-strip-card relative block aspect-[3/4] w-[32vw] max-w-[150px] shrink-0 overflow-hidden rounded-[1.2rem] bg-muted shadow-[0_18px_40px_rgba(0,120,180,0.12)] transition-[box-shadow] duration-500 hover:shadow-[0_24px_50px_rgba(0,167,242,0.22)] md:w-[170px] md:max-w-[210px] md:rounded-[1.6rem] lg:w-[190px]"
           >
             <Image
               src={src}

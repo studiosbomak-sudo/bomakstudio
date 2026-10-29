@@ -189,8 +189,9 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
     const chips = gsap.utils.toArray<HTMLElement>("[data-float-chip]", cluster);
     const floatTweens: gsap.core.Tween[] = [];
 
-    const baseRotateZ = isMobile ? [3, -2.5, -1.5] : [7, -5, -2.5];
-    const baseZ = isMobile ? [12, 24, 36] : [40, 90, 130];
+    // Mobile uses a clear left / center / right fan so all three cards stay readable.
+    const baseRotateZ = isMobile ? [-7, 0, 7] : [7, -5, -2.5];
+    const baseZ = isMobile ? [10, 28, 44] : [40, 90, 130];
 
     gsap.set(cluster, { transformPerspective: 1200, transformStyle: "preserve-3d" });
     gsap.set(ghostLayer, { transformPerspective: 1200, transformStyle: "preserve-3d" });
@@ -340,9 +341,9 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
     if (!reduced) {
       const orbits = isMobile
         ? [
-            { y: -6, z: 18, rotateY: 2, rotateZ: 4, rotateX: -1, duration: 3.8 },
-            { y: 5, z: 28, rotateY: -3, rotateZ: -3.5, rotateX: 1.5, duration: 4.3 },
-            { y: -4, z: 40, rotateY: 2, rotateZ: 0.5, rotateX: -1, duration: 4 },
+            { y: -4, z: 14, rotateY: 1.5, rotateZ: -5, rotateX: -1, duration: 3.8 },
+            { y: 4, z: 32, rotateY: -2, rotateZ: 0, rotateX: 1, duration: 4.3 },
+            { y: -3, z: 48, rotateY: 1.5, rotateZ: 9, rotateX: -1, duration: 4 },
           ]
         : [
             { y: -18, z: 58, rotateY: 7, rotateZ: 9, rotateX: -3, duration: 3.4 },
@@ -449,7 +450,7 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
   return (
     <div
       ref={stageRef}
-      className="hero-float-stage relative mx-auto h-[min(56vw,300px)] w-full max-w-[420px] overflow-hidden md:h-[520px] md:max-w-none md:overflow-visible lg:h-[580px]"
+      className="hero-float-stage relative mx-auto aspect-[5/4] w-full max-w-[440px] overflow-visible md:aspect-auto md:h-[520px] md:max-w-none lg:h-[580px]"
       onPointerEnter={() => {
         pausedRef.current = true;
       }}
@@ -498,16 +499,17 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
       </div>
 
       <div ref={clusterRef} className="hero-float-cluster absolute inset-0">
+        {/* Back-left card — kept visible on mobile */}
         <article
           data-float-card
-          className="hero-float-card top-[4%] right-[6%] z-20 aspect-square w-[38%] max-w-[160px] origin-center md:top-[2%] md:right-[8%] md:w-[42%] md:max-w-[220px]"
+          className="hero-float-card top-[6%] left-[2%] z-10 aspect-[4/5] w-[40%] max-w-[150px] origin-center md:top-[2%] md:right-[8%] md:left-auto md:z-20 md:aspect-square md:w-[42%] md:max-w-[220px]"
         >
           {topSrc ? (
             <CinematicCardMedia
               src={topSrc}
               alt="Featured Bomak Studios photograph"
               priority
-              sizes="(max-width: 767px) 160px, 220px"
+              sizes="(max-width: 767px) 150px, 220px"
             />
           ) : null}
           <span
@@ -518,16 +520,17 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
           </span>
         </article>
 
+        {/* Center / main card */}
         <article
           data-float-card
-          className="hero-float-card top-[12%] left-[6%] z-30 aspect-[4/5] w-[52%] max-w-[200px] origin-center md:top-[14%] md:left-[4%] md:w-[58%] md:max-w-[300px]"
+          className="hero-float-card top-[14%] left-[26%] z-30 aspect-[4/5] w-[48%] max-w-[190px] origin-center md:top-[14%] md:left-[4%] md:w-[58%] md:max-w-[300px]"
         >
           {mainSrc ? (
             <CinematicCardMedia
               src={mainSrc}
               alt="Featured Bomak Studios portrait"
               priority
-              sizes="(max-width: 767px) 200px, 300px"
+              sizes="(max-width: 767px) 190px, 300px"
             />
           ) : null}
           <Link
@@ -539,16 +542,17 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
           </Link>
         </article>
 
+        {/* Front-right card — clearly offset so all three read */}
         <article
           data-float-card
-          className="hero-float-card right-[4%] bottom-[6%] z-40 aspect-[4/5] w-[42%] max-w-[170px] origin-center md:right-[2%] md:bottom-[4%] md:w-[48%] md:max-w-[240px]"
+          className="hero-float-card top-[28%] right-[1%] z-40 aspect-[4/5] w-[42%] max-w-[160px] origin-center md:top-auto md:right-[2%] md:bottom-[4%] md:w-[48%] md:max-w-[240px]"
         >
           {bottomSrc ? (
             <CinematicCardMedia
               src={bottomSrc}
               alt="Featured Bomak Studios portrait"
               priority
-              sizes="(max-width: 767px) 170px, 240px"
+              sizes="(max-width: 767px) 160px, 240px"
             />
           ) : null}
         </article>
@@ -562,7 +566,7 @@ export function HeroFloatCards({ images = [] }: HeroFloatCardsProps) {
 
         <div
           data-float-chip
-          className="absolute right-[4%] bottom-[8%] z-50 flex items-center gap-2 md:right-[6%] md:bottom-[42%] md:gap-3"
+          className="absolute right-[3%] bottom-[2%] z-50 flex items-center gap-2 md:right-[6%] md:bottom-[42%] md:gap-3"
         >
           <button
             type="button"

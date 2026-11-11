@@ -1,8 +1,10 @@
 import { AdminAllowlistForm } from "@/components/admin/AdminAllowlistForm";
+import { AdminNotificationSettingsForm } from "@/components/admin/AdminNotificationSettingsForm";
 import { AdminSettingsForm } from "@/components/admin/AdminSettingsForm";
 import {
   getAdminAuditLog,
   getAdminEmailAllowlist,
+  getNotificationSettings,
   getSiteSettings,
 } from "@/lib/content";
 import { formatDateTime } from "@/lib/format-date";
@@ -10,11 +12,16 @@ import { formatDateTime } from "@/lib/format-date";
 export const metadata = { title: "Admin · Settings" };
 
 export default async function AdminSettingsPage() {
-  const [settings, emails, audit] = await Promise.all([
+  const [settings, emails, audit, notificationSettings] = await Promise.all([
     getSiteSettings(),
     getAdminEmailAllowlist(),
     getAdminAuditLog(12),
+    getNotificationSettings(),
   ]);
+
+  const resendConfigured = Boolean(process.env.RESEND_API_KEY);
+  const fromEmail =
+    process.env.RESEND_FROM_EMAIL || "Bomak Studios <onboarding@resend.dev>";
 
   return (
     <div className="space-y-10">
@@ -26,13 +33,18 @@ export default async function AdminSettingsPage() {
           Site settings
         </h1>
         <p className="mt-3 text-muted-foreground">
-          Studio identity, access, and recent admin activity.
+          Studio identity, email notifications, access, and recent admin activity.
         </p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
         <AdminSettingsForm settings={settings} />
         <AdminAllowlistForm emails={emails} />
+        <AdminNotificationSettingsForm
+          settings={notificationSettings}
+          resendConfigured={resendConfigured}
+          fromEmail={fromEmail}
+        />
       </div>
 
       <div className="rounded-xl border border-border bg-card p-5">

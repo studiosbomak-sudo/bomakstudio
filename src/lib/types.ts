@@ -83,9 +83,57 @@ export type Order = {
   created_at: string;
   package?: ServicePackage;
   profile?: Pick<Profile, "id" | "email" | "full_name"> | null;
+  delivery?: OrderDelivery | null;
 };
 
 export type OrderStatusCounts = Record<OrderStatus, number> & { all: number };
+
+export type DeliveryStatus = "draft" | "published" | "expired";
+
+export type OrderDelivery = {
+  id: string;
+  order_id: string;
+  user_id: string;
+  status: DeliveryStatus;
+  published_at: string | null;
+  expires_at: string | null;
+  notified_ready_at: string | null;
+  expiry_warned_7d_at: string | null;
+  expiry_warned_1d_at: string | null;
+  created_at: string;
+  files?: OrderDeliverableFile[];
+};
+
+export type OrderDeliverableFile = {
+  id: string;
+  delivery_id: string;
+  type: "image" | "video";
+  storage_path: string;
+  file_name: string;
+  mime_type: string;
+  size_bytes: number;
+  alt: string | null;
+  sort_order: number;
+  created_at: string;
+};
+
+export type NotificationSettings = {
+  id: number;
+  email_order_paid: boolean;
+  email_delivery_ready: boolean;
+  email_expiry_warning: boolean;
+  email_contact_inquiry: boolean;
+  reply_to_override: string | null;
+  updated_at: string;
+};
+
+export type NotificationPreferences = {
+  user_id: string;
+  email_order_paid: boolean;
+  email_delivery_ready: boolean;
+  email_expiry_warning: boolean;
+  updated_at: string;
+};
 
 export type InquiryStatus = "unread" | "read" | "archived";
 

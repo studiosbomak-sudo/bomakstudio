@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendTransactionalEmail } from "@/lib/email";
+import { shouldNotifyContactInquiry } from "@/lib/notifications";
 import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 
@@ -31,27 +32,31 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
-  const { data: settings } = await supabase
-    .from("site_settings")
-    .select("email, studio_name")
-    .eq("id", 1)
-    .maybeSingle();
+  const notify = await shouldNotifyContactInquiry().catch(() => true);
 
-  const studioEmail = settings?.email;
-  if (studioEmail) {
-    await sendTransactionalEmail({
-      to: studioEmail,
-      subject: `New inquiry from ${name}`,
-      replyTo: email,
-      text: [
-        `New contact form message for ${settings?.studio_name ?? "Bomak Studios"}`,
-        "",
-        `Name: ${name}`,
-        `Email: ${email}`,
-        "",
-        message,
-      ].join("\n"),
-    });
+  if (notify) {
+    const { data: settings } = await supabase
+      .from("site_settings")
+      .select("email, studio_name")
+      .eq("id", 1)
+      .maybeSingle();
+
+    const studioEmail = settings?.email;
+    if (studioEmail) {
+      await sendTransactionalEmail({
+        to: studioEmail,
+        subject: `New inquiry from ${name}`,
+        replyTo: email,
+        text: [
+          `New contact form message for ${settings?.studio_name ?? "Bomak Studios"}`,
+          "",
+          `Name: ${name}`,
+          `Email: ${email}`,
+          "",
+          message,
+        ].join("\n"),
+      });
+    }
   }
 
   return NextResponse.json({ id: data.id });

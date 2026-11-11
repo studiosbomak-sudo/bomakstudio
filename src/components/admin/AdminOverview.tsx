@@ -98,7 +98,15 @@ export function AdminOverview({
           </h1>
           <p className="mt-3 text-muted-foreground">
             Your calm command center for Bomak — site copy, portfolio, bookings,
-            inbox, and payments, ready in a few soft clicks.
+            client galleries (60-day downloads), inbox, and payments.
+          </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            To send a client their photos/video, open{" "}
+            <Link href="/admin/deliveries" className="text-primary underline-offset-2 hover:underline">
+              Deliveries
+            </Link>
+            , upload files, then publish. Clients pick them up under dashboard →
+            My downloads.
           </p>
         </div>
       </section>

@@ -39,7 +39,12 @@ export default async function AdminOrdersPage({
         </p>
         <h1 className="mt-2 font-display text-4xl tracking-tight">Orders</h1>
         <p className="mt-3 text-muted-foreground">
-          View bookings and update payment status.
+          View bookings and payment status. To send photos/video to a client, open
+          an order (or use{" "}
+          <Link href="/admin/deliveries" className="text-primary underline-offset-2 hover:underline">
+            Deliveries
+          </Link>
+          ).
         </p>
       </div>
 

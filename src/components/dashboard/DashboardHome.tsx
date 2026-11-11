@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   ArrowRightIcon,
   CalendarPlusIcon,
+  ImagesIcon,
   PackageIcon,
   SparkleIcon,
   UserCircleIcon,
@@ -41,9 +42,15 @@ export function DashboardHome({
       icon: PackageIcon,
     },
     {
+      href: "/dashboard/galleries",
+      label: "My downloads",
+      body: "Receive delivered photos and video here (60 days after publish).",
+      icon: ImagesIcon,
+    },
+    {
       href: "/dashboard/profile",
       label: "Edit profile",
-      body: "Keep your details ready for shoots.",
+      body: "Details and email notification prefs.",
       icon: UserCircleIcon,
     },
   ];
@@ -65,16 +72,16 @@ export function DashboardHome({
               Welcome back, {firstName}
             </h1>
             <p className="mt-3 text-muted-foreground">
-              Settle in. Studio news, bookings, and your profile live here —
-              calm, clear, and ready when you are.
+              Bookings, studio news, and your delivered photos & video live here.
+              When a gallery is ready, open <span className="text-foreground">My downloads</span>.
             </p>
           </div>
           <Button
             nativeButton={false}
-            render={<Link href="/services" />}
+            render={<Link href="/dashboard/galleries" />}
             size="lg"
           >
-            Book a session
+            My downloads
             <ArrowRightIcon data-icon="inline-end" />
           </Button>
         </div>

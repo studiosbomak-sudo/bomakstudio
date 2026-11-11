@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AdminOrderDeliverablesForm } from "@/components/admin/AdminOrderDeliverablesForm";
 import { AdminOrderStatusForm } from "@/components/admin/AdminOrderStatusForm";
-import { getAdminOrder } from "@/lib/content";
+import { getAdminOrder, getAdminOrderDelivery } from "@/lib/content";
 import { formatDateTime } from "@/lib/format-date";
 import { formatPrice } from "@/lib/mock/data";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +15,10 @@ export default async function AdminOrderDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const order = await getAdminOrder(id);
+  const [order, delivery] = await Promise.all([
+    getAdminOrder(id),
+    getAdminOrderDelivery(id),
+  ]);
   if (!order) notFound();
 
   return (
@@ -31,10 +35,17 @@ export default async function AdminOrderDetailPage({
         </h1>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <Badge variant="outline">{order.status}</Badge>
+          {delivery?.status === "published" ? (
+            <Badge variant="secondary">gallery live</Badge>
+          ) : null}
           <p className="text-sm text-muted-foreground">
             {formatDateTime(order.created_at)}
           </p>
         </div>
+      </div>
+
+      <div id="deliverables">
+        <AdminOrderDeliverablesForm orderId={order.id} delivery={delivery} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -64,14 +75,13 @@ export default async function AdminOrderDetailPage({
           <p className="break-all text-xs text-muted-foreground">
             Stripe session: {order.stripe_session_id ?? "—"}
           </p>
+          <div className="pt-2">
+            <h3 className="mb-3 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              Update status
+            </h3>
+            <AdminOrderStatusForm orderId={order.id} status={order.status} />
+          </div>
         </div>
-      </div>
-
-      <div className="max-w-sm rounded-xl border border-border bg-card p-5">
-        <h2 className="mb-4 text-xs uppercase tracking-[0.18em] text-muted-foreground">
-          Update status
-        </h2>
-        <AdminOrderStatusForm orderId={order.id} status={order.status} />
       </div>
     </div>
   );

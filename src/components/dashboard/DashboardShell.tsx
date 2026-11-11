@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import {
   CalendarPlusIcon,
   HouseIcon,
+  ImagesIcon,
   PackageIcon,
   SparkleIcon,
   TextAlignLeftIcon,
@@ -40,6 +41,12 @@ const navItems: NavItem[] = [
     label: "Orders",
     hint: "Bookings & status",
     icon: PackageIcon,
+  },
+  {
+    href: "/dashboard/galleries",
+    label: "My downloads",
+    hint: "Photos & video",
+    icon: ImagesIcon,
   },
   {
     href: "/dashboard/profile",

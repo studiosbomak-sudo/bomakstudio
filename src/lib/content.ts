@@ -24,7 +24,11 @@ import type {
   ContactInquiry,
   InquiryStatus,
   MediaAsset,
+  NotificationPreferences,
+  NotificationSettings,
   Order,
+  OrderDeliverableFile,
+  OrderDelivery,
   OrderStatus,
   OrderStatusCounts,
   PortfolioGalleryItem,
@@ -404,12 +408,204 @@ export async function getUserOrders(userId: string): Promise<Order[]> {
 
   const { data } = await supabase
     .from("orders")
-    .select("*, package:service_packages(*)")
+    .select(
+      "*, package:service_packages(*), delivery:order_deliveries(id, status, published_at, expires_at)",
+    )
     .eq("user_id", userId)
     .order("created_at", { ascending: false });
 
-  return (data as Order[]) ?? [];
+  return ((data as Order[]) ?? []).map((order) => ({
+    ...order,
+    delivery: Array.isArray(order.delivery)
+      ? (order.delivery[0] ?? null)
+      : (order.delivery ?? null),
+  }));
 }
+
+export async function getUserOrder(
+  userId: string,
+  orderId: string,
+): Promise<Order | null> {
+  const supabase = await getServerSupabase();
+  if (!supabase) return null;
+
+  const { data } = await supabase
+    .from("orders")
+    .select("*, package:service_packages(*)")
+    .eq("id", orderId)
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  return (data as Order) ?? null;
+}
+
+export async function getOrderDeliveryForUser(
+  userId: string,
+  orderId: string,
+): Promise<OrderDelivery | null> {
+  const supabase = await getServerSupabase();
+  if (!supabase) return null;
+
+  const { data } = await supabase
+    .from("order_deliveries")
+    .select("*, files:order_deliverable_files(*)")
+    .eq("order_id", orderId)
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  if (!data) return null;
+
+  const delivery = data as OrderDelivery;
+  if (delivery.files) {
+    delivery.files = [...delivery.files].sort(
+      (a, b) => a.sort_order - b.sort_order,
+    );
+  }
+  return delivery;
+}
+
+export async function getPublishedDeliveriesForUser(
+  userId: string,
+): Promise<
+  Array<
+    OrderDelivery & {
+      order?: Pick<Order, "id" | "amount_cents" | "currency" | "created_at"> & {
+        package?: ServicePackage | null;
+      };
+    }
+  >
+> {
+  const supabase = await getServerSupabase();
+  if (!supabase) return [];
+
+  const { data } = await supabase
+    .from("order_deliveries")
+    .select(
+      "*, order:orders(id, amount_cents, currency, created_at, package:service_packages(*))",
+    )
+    .eq("user_id", userId)
+    .in("status", ["published", "expired"])
+    .order("published_at", { ascending: false });
+
+  return (data as Array<
+    OrderDelivery & {
+      order?: Pick<Order, "id" | "amount_cents" | "currency" | "created_at"> & {
+        package?: ServicePackage | null;
+      };
+    }
+  >) ?? [];
+}
+
+export async function getAdminOrderDelivery(
+  orderId: string,
+): Promise<OrderDelivery | null> {
+  const supabase = await getServerSupabase();
+  if (!supabase) return null;
+
+  const { data } = await supabase
+    .from("order_deliveries")
+    .select("*, files:order_deliverable_files(*)")
+    .eq("order_id", orderId)
+    .maybeSingle();
+
+  if (!data) return null;
+
+  const delivery = data as OrderDelivery;
+  if (delivery.files) {
+    delivery.files = [...delivery.files].sort(
+      (a, b) => a.sort_order - b.sort_order,
+    );
+  }
+  return delivery;
+}
+
+export type AdminDeliveryQueueItem = Order & {
+  delivery: OrderDelivery | null;
+  file_count: number;
+};
+
+export async function getAdminDeliveryQueue(): Promise<AdminDeliveryQueueItem[]> {
+  const supabase = await getServerSupabase();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from("orders")
+    .select(
+      "*, package:service_packages(*), profile:profiles(id, email, full_name), delivery:order_deliveries(*, files:order_deliverable_files(id))",
+    )
+    .in("status", ["paid", "pending"])
+    .order("created_at", { ascending: false });
+
+  if (error || !data) return [];
+
+  return (data as Array<Order & { delivery?: OrderDelivery | OrderDelivery[] | null }>).map(
+    (order) => {
+      const delivery = Array.isArray(order.delivery)
+        ? (order.delivery[0] ?? null)
+        : (order.delivery ?? null);
+      const fileCount = delivery?.files?.length ?? 0;
+      return {
+        ...order,
+        delivery,
+        file_count: fileCount,
+      };
+    },
+  );
+}
+
+export async function getNotificationSettings(): Promise<NotificationSettings> {
+  const supabase = await getServerSupabase();
+  const fallback: NotificationSettings = {
+    id: 1,
+    email_order_paid: true,
+    email_delivery_ready: true,
+    email_expiry_warning: true,
+    email_contact_inquiry: true,
+    reply_to_override: null,
+    updated_at: new Date(0).toISOString(),
+  };
+  if (!supabase) return fallback;
+
+  const { data } = await supabase
+    .from("notification_settings")
+    .select("*")
+    .eq("id", 1)
+    .maybeSingle();
+
+  return (data as NotificationSettings) ?? fallback;
+}
+
+export async function getNotificationPreferences(
+  userId: string,
+): Promise<NotificationPreferences> {
+  const supabase = await getServerSupabase();
+  const fallback: NotificationPreferences = {
+    user_id: userId,
+    email_order_paid: true,
+    email_delivery_ready: true,
+    email_expiry_warning: true,
+    updated_at: new Date(0).toISOString(),
+  };
+  if (!supabase) return fallback;
+
+  const { data } = await supabase
+    .from("notification_preferences")
+    .select("*")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  if (data) return data as NotificationPreferences;
+
+  const { data: created } = await supabase
+    .from("notification_preferences")
+    .upsert({ user_id: userId }, { onConflict: "user_id" })
+    .select("*")
+    .maybeSingle();
+
+  return (created as NotificationPreferences) ?? fallback;
+}
+
+export type { OrderDeliverableFile };
 
 export async function getAdminOrders(status?: OrderStatus): Promise<Order[]> {
   const supabase = await getServerSupabase();

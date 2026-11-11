@@ -225,7 +225,7 @@ export const faqCategories: FaqCategory[] = [
         id: "gallery-access",
         question: "How do we view and download the gallery?",
         answer:
-          "You’ll get a private online gallery link. Download favorites or the full set, share with family, and order prints if available. Galleries remain online for a generous window noted in your package.",
+          "When your gallery is published, sign in to your client dashboard under Galleries (or open the order). Download individual images and video, or use Download all for a zip. Galleries stay available for 60 days after we publish them, then they’re removed—so save what you need before the window closes.",
       },
       {
         id: "retouching",

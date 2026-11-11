@@ -21,6 +21,7 @@ import {
   SparkleIcon,
   SquaresFourIcon,
   TextAlignLeftIcon,
+  UploadSimpleIcon,
   UsersIcon,
   XIcon,
 } from "@phosphor-icons/react";
@@ -70,6 +71,7 @@ const navGroups: NavGroup[] = [
     label: "Business",
     links: [
       { href: "/admin/orders", label: "Orders", icon: ReceiptIcon },
+      { href: "/admin/deliveries", label: "Deliveries", icon: UploadSimpleIcon },
       { href: "/admin/inbox", label: "Inbox", icon: EnvelopeSimpleIcon },
     ],
   },
@@ -91,7 +93,7 @@ const navGroups: NavGroup[] = [
 ];
 
 const quickLinks = [
-  { href: "/admin/portfolio", label: "Portfolio" },
+  { href: "/admin/deliveries", label: "Deliveries" },
   { href: "/admin/orders", label: "Orders" },
   { href: "/admin/inbox", label: "Inbox" },
 ];

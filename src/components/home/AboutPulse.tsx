@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import type { HomepageContent } from "@/lib/cms/types";
@@ -42,7 +41,6 @@ export function AboutPulse({ imageUrl, content }: AboutPulseProps) {
             className="mt-6 h-auto px-0"
           >
             {content.ctaLabel}
-            <ArrowRightIcon data-icon="inline-end" />
           </Button>
         </Reveal>
 

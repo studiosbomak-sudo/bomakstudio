@@ -195,21 +195,22 @@ export function AboutView({ content }: { content: AboutContent }) {
           id="doubra"
           className="scroll-mt-24 border-y border-border bg-muted/30"
         >
-          <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 py-24 md:grid-cols-2 md:px-8 md:py-32">
+          <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
             <Reveal>
-              <div className="relative aspect-[4/5] overflow-hidden bg-muted md:sticky md:top-28 md:aspect-[5/6]">
-                <Image
-                  src={content.photographer.image}
-                  alt="Doubra Jesutofunmi Eshofonie — Bomak Studios"
-                  fill
-                  unoptimized
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
+              <div className="md:float-left md:mb-8 md:mr-10 md:w-[min(42%,26rem)] lg:mr-14 lg:w-[min(40%,28rem)]">
+                <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden bg-muted md:mx-0 md:max-w-none">
+                  <Image
+                    src={content.photographer.image}
+                    alt="Doubra Jesutofunmi Eshofonie — Bomak Studios"
+                    fill
+                    unoptimized
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 40vw"
+                  />
+                </div>
               </div>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
+
+              <p className="mt-8 text-xs uppercase tracking-[0.25em] text-muted-foreground md:mt-0">
                 {content.photographer.eyebrow}
               </p>
               <h2 className="mt-3 font-display text-4xl md:text-5xl">
@@ -224,6 +225,7 @@ export function AboutView({ content }: { content: AboutContent }) {
                     <p key={paragraph.slice(0, 48)}>{paragraph}</p>
                   ))}
               </div>
+              <div className="clear-both" />
             </Reveal>
           </div>
         </section>

@@ -167,6 +167,12 @@ export type SiteSettings = {
   instagram: string;
   twitter: string;
   last_webhook_at: string | null;
+  announcement_popup_enabled: boolean;
+};
+
+export type ActiveAnnouncementPopup = {
+  enabled: boolean;
+  update: StudioUpdate | null;
 };
 
 export type OAuthProviderId = "google" | "github";

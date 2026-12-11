@@ -33,6 +33,7 @@ import type {
   OrderStatusCounts,
   PortfolioGalleryItem,
   PortfolioProject,
+  ActiveAnnouncementPopup,
   Profile,
   ServicePackage,
   SiteSettings,
@@ -105,7 +106,29 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     .eq("id", 1)
     .maybeSingle();
 
-  return (data as SiteSettings) ?? mockSettings;
+  if (!data) return mockSettings;
+
+  return {
+    ...(data as SiteSettings),
+    announcement_popup_enabled: Boolean(
+      (data as SiteSettings).announcement_popup_enabled,
+    ),
+  };
+}
+
+export async function getActiveAnnouncementPopup(): Promise<ActiveAnnouncementPopup> {
+  const settings = await getSiteSettings();
+  if (!settings.announcement_popup_enabled) {
+    return { enabled: false, update: null };
+  }
+
+  const updates = await getStudioUpdates();
+  const latest = updates[0] ?? null;
+  if (!latest) {
+    return { enabled: false, update: null };
+  }
+
+  return { enabled: true, update: latest };
 }
 
 export async function getPortfolioProjects(opts?: {

@@ -19,6 +19,7 @@ export const siteSettings: SiteSettings = {
   instagram: "https://www.instagram.com/bomakstudios",
   twitter: "https://x.com/bomakstudios",
   last_webhook_at: null,
+  announcement_popup_enabled: false,
 };
 
 export const portfolioProjects: PortfolioProject[] = [

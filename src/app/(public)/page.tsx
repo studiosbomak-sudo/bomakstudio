@@ -40,8 +40,7 @@ export default async function HomePage() {
     projects.find((project) => project.slug === "wedding")?.cover_url ??
     cover;
 
-  const aboutImage =
-    projects.find((project) => project.slug === "portrait")?.cover_url ?? cover;
+  const aboutImage = "/about/doubra-camera.jpg";
 
   return (
     <>

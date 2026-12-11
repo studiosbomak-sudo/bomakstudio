@@ -36,7 +36,8 @@ export function AnnouncementPopup({
       // sessionStorage unavailable — still show once this mount
     }
 
-    const timer = window.setTimeout(() => setOpen(true), 400);
+    // Wait for the site preloader (z-100) so the dialog isn't trapped underneath.
+    const timer = window.setTimeout(() => setOpen(true), 1800);
     return () => window.clearTimeout(timer);
   }, [announcement.enabled, announcement.update, scope]);
 
@@ -63,7 +64,11 @@ export function AnnouncementPopup({
         else setOpen(true);
       }}
     >
-      <DialogContent className="sm:max-w-md gap-5 p-6" showCloseButton>
+      <DialogContent
+        className="sm:max-w-md gap-5 p-6 z-[110]"
+        overlayClassName="z-[110]"
+        showCloseButton
+      >
         <DialogHeader>
           <DialogTitle className="font-display text-2xl tracking-tight">
             {title}

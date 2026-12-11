@@ -190,6 +190,45 @@ export function AboutView({ content }: { content: AboutContent }) {
         </div>
       </section>
 
+      {content.photographer ? (
+        <section
+          id="doubra"
+          className="scroll-mt-24 border-y border-border bg-muted/30"
+        >
+          <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 py-24 md:grid-cols-2 md:px-8 md:py-32">
+            <Reveal>
+              <div className="relative aspect-[4/5] overflow-hidden bg-muted md:sticky md:top-28 md:aspect-[5/6]">
+                <Image
+                  src={content.photographer.image}
+                  alt="Doubra Jesutofunmi Eshofonie — Bomak Studios"
+                  fill
+                  unoptimized
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
+                {content.photographer.eyebrow}
+              </p>
+              <h2 className="mt-3 font-display text-4xl md:text-5xl">
+                {content.photographer.title}
+              </h2>
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+                {content.photographer.body
+                  .split(/\n\s*\n/)
+                  .map((paragraph) => paragraph.trim())
+                  .filter(Boolean)
+                  .map((paragraph) => (
+                    <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                  ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
+
       <section className="border-y border-border bg-muted/40">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 md:grid-cols-2 md:px-8 md:py-32">
           <Reveal>

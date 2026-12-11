@@ -57,7 +57,7 @@ export const defaultHomepageContent: HomepageContent = {
     greeting: homeAbout.greeting,
     body: homeAbout.body,
     ctaLabel: "Read more",
-    ctaHref: "/about",
+    ctaHref: "/about#doubra",
   },
   testimonials: {
     rating: homeTestimonials.rating,
@@ -77,6 +77,12 @@ export const defaultHomepageContent: HomepageContent = {
 export const defaultAboutContent: AboutContent = {
   hero: { ...aboutHero },
   welcome: { ...aboutWelcome },
+  photographer: {
+    eyebrow: "Studio",
+    title: "Hello!",
+    body: homeAbout.body,
+    image: "/about/doubra-camera.jpg",
+  },
   story: { ...aboutStory },
   leads: aboutLeads.map((lead) => ({ ...lead })),
   team: aboutTeam.map((member) => ({ ...member })),

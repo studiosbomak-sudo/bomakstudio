@@ -91,6 +91,12 @@ export type AboutContent = {
     title: string;
     body: string;
   };
+  photographer?: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    image: string;
+  };
   story: {
     title: string;
     body: string;

@@ -56,7 +56,7 @@ export const defaultHomepageContent: HomepageContent = {
     eyebrow: "Studio",
     greeting: homeAbout.greeting,
     body: homeAbout.body,
-    ctaLabel: "View more",
+    ctaLabel: "Read more",
     ctaHref: "/about",
   },
   testimonials: {

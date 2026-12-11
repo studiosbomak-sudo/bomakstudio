@@ -27,7 +27,29 @@ export const homeMemories = {
 
 export const homeAbout = {
   greeting: "Hello!",
-  body: "I’m Doubra Jesutofunmi Eshofonie, a passionate portrait photographer originally from Nigeria, now based in Cambridge, East of England. With over 14 years of experience in the art of photography, I specialize in capturing the beauty and essence of people and moments, whether through portraits, events, products, weddings, fashion, or lifestyle photography.",
+  body: `My name is Doubra Jesutofunmi Eshofonie, and I am a passionate portrait photographer originally from Nigeria, now proudly based in Cambridge, in the East of England. Photography is more than just a profession to me; it is a passion, a creative language, and a beautiful way of telling stories that words sometimes cannot fully express.
+
+My journey in photography spans over 14 years, a journey built on creativity, dedication, continuous learning, and an appreciation for the beauty of human expression. Over the years, my camera has become more than a tool for taking pictures. It has become a way for me to connect with people, explore different perspectives, preserve meaningful memories, and capture the little details that make every individual and moment unique.
+
+What fascinates me most about photography is its ability to freeze a moment in time. A genuine smile, a thoughtful expression, a shared glance, a special celebration, or even a quiet moment of reflection can hold so much meaning. I believe every photograph has a story behind it, and my goal is to create images that allow those stories to live on long after the moment has passed.
+
+Throughout my career, I have developed experience across various areas of photography, including portraits, weddings, events, product photography, fashion, and lifestyle photography. Each area presents its own creative opportunities and challenges, and I enjoy bringing a fresh perspective and artistic approach to every project I undertake.
+
+Portrait photography, however, holds a particularly special place in my heart. I love capturing the individuality, personality, confidence, and natural beauty of people. For me, a great portrait goes beyond appearance. It reveals character, communicates emotion, and allows people to see themselves in a different light. I strive to create portraits that feel authentic, timeless, expressive, and meaningful.
+
+My approach to photography combines creativity with attention to detail. I pay close attention to lighting, composition, mood, styling, and the overall atmosphere of an image. Whether I am working with an individual, a couple, a family, a business, or a creative team, I aim to make every photography experience enjoyable, comfortable, and memorable.
+
+From intimate wedding celebrations and milestone events to professional portraits, fashion concepts, commercial products, and everyday lifestyle moments, I approach every assignment with the same enthusiasm and commitment to quality. I understand that every client has a unique story, vision, and expectation, and I take pride in translating those ideas into beautiful visual experiences.
+
+Being originally from Nigeria and now living and working in Cambridge has also given my creative journey a wider perspective. I appreciate the diversity of people, cultures, styles, and stories that photography brings together. Every encounter presents an opportunity to learn something new, explore creativity, and see the world through another person's eyes.
+
+After more than 14 years behind the camera, my passion remains as strong as ever. I continue to find inspiration in people, everyday experiences, beautiful environments, fashion, art, and the countless stories waiting to be captured. I believe photography is an endless journey of discovery, and there is always something new to create, learn, and express.
+
+Ultimately, my mission is simple: to create photographs that do more than capture how a moment looks; I want them to preserve how that moment feels.
+
+Whether you are looking for timeless portraits, beautiful wedding memories, professional event coverage, striking fashion imagery, product photography, or creative lifestyle photographs, I would love to be part of your story.
+
+I am Doubra Jesutofunmi Eshofonie. I see photography as an art, storytelling as a purpose, and every photograph as an opportunity to create something unforgettable.`,
 } as const;
 
 export const homeTestimonials = {

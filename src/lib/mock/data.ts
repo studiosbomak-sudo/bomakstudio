@@ -11,7 +11,7 @@ export const siteSettings: SiteSettings = {
   studio_name: "Bomak Studios",
   tagline: "Beats Imagination",
   about_blurb:
-    "I’m Doubra Jesutofunmi Eshofonie, a passionate portrait photographer originally from Nigeria, now based in Cambridge, East of England. With over 14 years of experience in the art of photography, I specialize in capturing the beauty and essence of people and moments, whether through portraits, events, products, weddings, fashion, or lifestyle photography.",
+    "My name is Doubra Jesutofunmi Eshofonie, and I am a passionate portrait photographer originally from Nigeria, now proudly based in Cambridge, in the East of England. Photography is more than just a profession to me; it is a passion, a creative language, and a beautiful way of telling stories that words sometimes cannot fully express.",
   email: "bomakstudios@gmail.com",
   phone: "+44 07983 746876 · +234 0703 370 9418 · +234 0805 293 5192",
   address:

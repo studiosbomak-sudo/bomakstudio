@@ -117,18 +117,42 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 }
 
 export async function getActiveAnnouncementPopup(): Promise<ActiveAnnouncementPopup> {
-  const settings = await getSiteSettings();
-  if (!settings.announcement_popup_enabled) {
+  if (!hasSupabaseEnv()) {
     return { enabled: false, update: null };
   }
 
-  const updates = await getStudioUpdates();
-  const latest = updates[0] ?? null;
-  if (!latest) {
+  try {
+    // Use service role: studio_updates select is authenticated-only under RLS,
+    // but the public site popup must work for anonymous visitors.
+    const { createAdminClient } = await import("@/lib/supabase/server");
+    const supabase = createAdminClient();
+
+    const [{ data: settings }, { data: updates }] = await Promise.all([
+      supabase
+        .from("site_settings")
+        .select("announcement_popup_enabled")
+        .eq("id", 1)
+        .maybeSingle(),
+      supabase
+        .from("studio_updates")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(1),
+    ]);
+
+    if (!settings?.announcement_popup_enabled) {
+      return { enabled: false, update: null };
+    }
+
+    const latest = (updates as StudioUpdate[] | null)?.[0] ?? null;
+    if (!latest) {
+      return { enabled: false, update: null };
+    }
+
+    return { enabled: true, update: latest };
+  } catch {
     return { enabled: false, update: null };
   }
-
-  return { enabled: true, update: latest };
 }
 
 export async function getPortfolioProjects(opts?: {
